@@ -20,7 +20,7 @@ CHUNK_SIZE = 1000
 CHUNK_OVERLAP = 200
 
 # Embedding model configuration
-EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+EMBEDDING_MODEL_NAME = "BAAI/bge-small-en-v1.5"
 
 # Vector store configuration
 VECTORSTORE_PERSIST_DIR = "./chroma_db"

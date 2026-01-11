@@ -1,33 +1,16 @@
-from langchain_community.embeddings import HuggingFaceEmbeddings
-from config import EMBEDDING_MODEL_NAME
+import os
+from langchain_community.embeddings import FastEmbedEmbeddings
 
 
 class EmbeddingModel:
     """
-    Handles the setup and management of the embedding model for the legal RAG system.
+    Class to manage embedding models.
+    Switched to FastEmbed for Vercel compatibility (lightweight).
     """
     
-    def __init__(self, model_name: str = None):
-        """
-        Initialize the embedding model.
-        
-        Args:
-            model_name: Name of the HuggingFace embedding model to use. If None, uses default from config.
-        """
-        self.model_name = model_name or EMBEDDING_MODEL_NAME
-        self.model = self._initialize_model()
-    
-    def _initialize_model(self):
-        """
-        Initialize the HuggingFace embedding model.
-        
-        Returns:
-            Initialized embedding model
-        """
-        print(f"Initializing embedding model: {self.model_name}")
-        model = HuggingFaceEmbeddings(model_name=self.model_name)
-        print("Embedding model initialized successfully.")
-        return model
+    def __init__(self, model_name="BAAI/bge-small-en-v1.5"):
+        self.model_name = model_name
+        self.model = FastEmbedEmbeddings(model_name=self.model_name)
     
     def get_model(self):
         """

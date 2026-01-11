@@ -19,42 +19,47 @@ app = FastAPI(title="Legalize AI API")
 
 # Global variables for components
 legal_assistant = None
-initialized = False
+# initialized = False # No longer needed with the new initialization logic
 
 class ChatRequest(BaseModel):
     message: str
     history: list = []
 
 def initialize_system():
-    global legal_assistant, initialized
-    if initialized:
-        return
+    """
+    Initialize all components of the RAG system.
+    On Vercel, we rely on the pre-built chroma_db folder.
+    """
+    global legal_assistant # Declare global to modify the module-level variable
+    
+    # if initialized: # No longer needed
+    #     return
         
     print("🚀 Initializing Web RAG System...")
     
-    # 1. Load documents
-    document_loader = DocumentLoader()
-    chunks = document_loader.load_and_split()
-    
-    # 2. Setup embeddings
+    # 1. Setup embeddings (FastEmbed is lightweight for Vercel)
     embedding_model = EmbeddingModel()
     model = embedding_model.get_model()
     
-    # 3. Handle vector store
+    # 2. Load vector store (MUST be pre-built in the repo)
     vector_store_manager = VectorStoreManager()
     if not vector_store_manager.load_vectorstore(model):
+        # If DB doesn't exist locally, we create it once
+        print("💾 DB not found. Loading documents and creating vector store...")
+        document_loader = DocumentLoader()
+        chunks = document_loader.load_and_split()
         vector_store_manager.create_vectorstore(chunks, model)
     
     retriever = vector_store_manager.get_retriever()
     
-    # 4. Build RAG chain
+    # 3. Build RAG chain
     rag_chain_processor = RAGChain()
     rag_chain_processor.build_chain(retriever)
     rag_chain = rag_chain_processor.get_chain()
     
-    # 5. Initialize legal assistant
-    legal_assistant = LegalAssistant(rag_chain)
-    initialized = True
+    # 4. Initialize legal assistant
+    legal_assistant = LegalAssistant(rag_chain) # Assign to the global variable
+    # initialized = True # No longer needed
     print("✅ Web System Ready!")
 
 @app.on_event("startup")
