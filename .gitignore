@@ -1,0 +1,7 @@
+﻿ .env
+chroma_db/
+chroma_db_legal/
+__pycache__/
+*.log
+vectorstore/
+
