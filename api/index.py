@@ -27,28 +27,21 @@ class ChatRequest(BaseModel):
 
 def initialize_system():
     """
-    Initialize all components of the RAG system.
-    On Vercel, we rely on the pre-built chroma_db folder.
+    Initialize the RAG system using the pre-built chroma_db.
     """
-    global legal_assistant # Declare global to modify the module-level variable
+    global legal_assistant
     
-    # if initialized: # No longer needed
-    #     return
-        
     print("🚀 Initializing Web RAG System...")
     
-    # 1. Setup embeddings (FastEmbed is lightweight for Vercel)
+    # 1. Setup embeddings
     embedding_model = EmbeddingModel()
     model = embedding_model.get_model()
     
     # 2. Load vector store (MUST be pre-built in the repo)
     vector_store_manager = VectorStoreManager()
     if not vector_store_manager.load_vectorstore(model):
-        # If DB doesn't exist locally, we create it once
-        print("💾 DB not found. Loading documents and creating vector store...")
-        document_loader = DocumentLoader()
-        chunks = document_loader.load_and_split()
-        vector_store_manager.create_vectorstore(chunks, model)
+        print("❌ ERROR: Vector database not found in the repository!")
+        return
     
     retriever = vector_store_manager.get_retriever()
     
@@ -58,8 +51,7 @@ def initialize_system():
     rag_chain = rag_chain_processor.get_chain()
     
     # 4. Initialize legal assistant
-    legal_assistant = LegalAssistant(rag_chain) # Assign to the global variable
-    # initialized = True # No longer needed
+    legal_assistant = LegalAssistant(rag_chain)
     print("✅ Web System Ready!")
 
 @app.on_event("startup")

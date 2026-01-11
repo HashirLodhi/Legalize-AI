@@ -1,0 +1,10 @@
+Constitution.pdf
+Pakistan Penal Code.pdf
+LegalizeAI.ipynb
+LegalizeAI/
+*.log
+__pycache__/
+.env
+chroma_db_legal/
+document_loader.py
+pypdf/
