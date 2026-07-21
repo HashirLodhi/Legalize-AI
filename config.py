@@ -1,35 +1,33 @@
 import os
+import sys
 from dotenv import load_dotenv
 
-# Load environment variables from .env file
+# Load project-local secrets first, then fall back to the conventional .env.
+load_dotenv(".env.local", override=True)
 load_dotenv()
 
-# Configuration constants
+# API Keys
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-if not GROQ_API_KEY:
-    raise ValueError("Please set GROQ_API_KEY environment variable")
+EXA_API_KEY = os.getenv("EXA_API") or os.getenv("EXA_API_KEY")
 
-# File paths for legal documents
-PDF_PATHS = [
-    "Constitution.pdf",           # Constitution document
-    "Pakistan Penal Code.pdf"     # Pakistan Penal Code document
+if not GROQ_API_KEY:
+    print("Warning: GROQ_API_KEY not found in .env file", file=sys.stderr)
+if not EXA_API_KEY:
+    print("Warning: EXA_API or EXA_API_KEY not found in .env file", file=sys.stderr)
+
+# Paths
+PDF_FILES = [
+    "Constitution.pdf",
+    "Pakistan Penal Code.pdf"
 ]
 
-# Text splitting parameters
+CHROMA_DB_DIR = "./chroma_db_legal"
+
+# Models
+EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+LLM_MODEL_NAME = "llama-3.3-70b-versatile"
+
+# RAG Configuration
 CHUNK_SIZE = 1000
 CHUNK_OVERLAP = 200
-
-# Embedding model configuration
-EMBEDDING_MODEL_NAME = "BAAI/bge-small-en-v1.5"
-
-# Vector store configuration
-VECTORSTORE_PERSIST_DIR = "./chroma_db"
 RETRIEVER_K = 6
-
-# LLM configuration
-LLM_MODEL = "llama-3.3-70b-versatile"
-LLM_TEMPERATURE = 1.0
-LLM_MAX_TOKENS = 1500
-
-# RAG system save directory
-RAG_DIR = "./LegalizeAI"

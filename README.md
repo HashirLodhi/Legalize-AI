@@ -1,89 +1,75 @@
-# ⚖️ Legalize AI
+# LegalizeAI
 
-Professional Legal Question-Answering System specialized in Pakistan's legal framework. Powered by RAG (Retrieval-Augmented Generation) technology, this assistant provides accurate information from the **Constitution of Pakistan** and the **Pakistan Penal Code**.
+LegalizeAI is a retrieval-augmented legal information assistant focused on Pakistani law. It searches the Constitution of Pakistan and Pakistan Penal Code, preserves page-level sources, categorizes queries, and refuses unsupported or unrelated requests.
 
----
+> **Disclaimer:** LegalizeAI provides general legal information, not legal advice. It does not create a lawyer-client relationship. Consult a qualified lawyer in Pakistan for advice about your circumstances.
 
-## 🚀 Key Features
+## Capabilities
 
-- **Expert Legal Knowledge**: Specialized in Pakistani legal documents.
-- **RAG Architecture**: Uses Retrieval-Augmented Generation for fact-based answers.
-- **Persistent Chat History**: Maintains context for follow-up questions.
-- **Professional Persona**: Empathetic and precise responses.
-- **Clean Console Interface**: Easy-to-use terminal-based interaction.
+- Page citations in the form `[Constitution.pdf, p. 12]` and `[Pakistan Penal Code.pdf, p. 37]`
+- Four query categories: `constitutional`, `criminal`, `procedural`, and `out-of-scope`
+- Grounded synthesis with explicit abstention when retrieved evidence is insufficient
+- Reproducible retrieval precision, answer faithfulness, citation-support, and refusal tests
+- Gradio interface with the disclaimer visible before a user submits a question
 
-## 🛠️ Tech Stack
+## Run locally
 
-- **LLM**: Groq (Llama 3.3 70B Versatile)
-- **Framework**: LangChain
-- **Vector Database**: ChromaDB
-- **Embeddings**: Sentence-Transformers (`all-MiniLM-L6-v2`)
-- **Language**: Python 3.x
+Requires Python 3.10+, `Constitution.pdf`, `Pakistan Penal Code.pdf`, and API keys for Groq and Exa.
 
-## 📁 Project Structure
-
-```text
-├── app.py                # Main entry point (Console Interface)
-├── config.py             # Configuration and environment variables
-├── document_loader.py    # PDF loading and text splitting logic
-├── embeddings.py         # Embedding model initialization
-├── legal_assistant.py    # Response logic and greeting handler
-├── rag_chain.py          # LangChain RAG pipeline construction
-├── vector_store.py       # ChromaDB management
-├── requirements.txt      # Project dependencies
-└── .env                  # API keys (not included in repo)
-```
-
-## ⚙️ Installation & Setup
-
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/HashirLodhi/Legalize-AI.git
-   cd "Legalize AI"
-   ```
-
-2. **Install Dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Configure Environment Variables**:
-   Create a `.env` file in the root directory and add your Groq API key:
-   ```env
-   GROQ_API_KEY=your_groq_api_key_here
-   ```
-
-4. **Add Legal Documents**:
-   Ensure `Constitution.pdf` and `Pakistan Penal Code.pdf` are in the root directory.
-
-## 🏃 Usage
-
-Run the application using Python:
-
-```bash
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
 python app.py
 ```
 
-### 📝 Commands
-- `help`: Show the welcome screen and instructions.
-- `new`: Clear chat history and start a new conversation.
-- `exit` / `quit` / `q`: Close the application.
+Use the project virtual environment instead of a shared global Python
+installation. The pinned Gradio and Hugging Face Hub versions avoid the
+`HfFolder` import incompatibility.
 
-## 💡 Example Questions
+Open `http://127.0.0.1:7860`.
 
-- *"What are the fundamental rights in Pakistan?"*
-- *"What is the punishment for theft in Pakistan?"*
-- *"Explain the powers of the President of Pakistan."*
-- *"What is the procedure for filing an appeal in a criminal case?"*
+## Evaluation
 
----
+Run deterministic tests without API calls:
 
-## 👤 Developer
+```powershell
+python -m unittest discover -s tests -v
+python evaluation.py --dataset evaluation_dataset.json --output evaluation_results.json
+```
 
-**Muhammad Hashir Lodhi**
-- GitHub: [@HashirLodhi](https://github.com/HashirLodhi)
-- Project: Legalize AI
+`retrieval_precision_at_k` measures the fraction of retrieved document-page pairs labeled relevant. `answer_faithfulness` is a conservative lexical-support score between the answer and retrieved passages. `citations_supported` rejects citations to pages that were not retrieved, while `unsupported_answer_passed` checks that hallucination probes receive an abstention or scope refusal.
 
----
-> [!NOTE]
-> This tool is for informational purposes only and does not constitute professional legal advice. Always consult with a qualified legal professional for legal matters.
+The included dataset is a smoke-test fixture, not a benchmark claim. Replace its example records with expert-labeled questions and actual retriever outputs before reporting production quality.
+
+## Deployment
+
+The app is compatible with a standard Python host or Hugging Face Spaces. Configure `GROQ_API_KEY` and `EXA_API` as platform secrets; never commit `.env` or `.env.local`. Add the deployed URL here after verifying the public instance.
+
+## Repository consolidation
+
+Use **`Legalize-AI`** as the definitive repository name. After its history and files have been verified:
+
+1. Push this project to `HashirLodhi/Legalize-AI`.
+2. Archive `HashirLodhi/Legalize_AI` and replace its description/README with a pointer to the definitive repository.
+3. Update profile pins, deployment settings, and external links.
+
+Keeping the old repository archived preserves links and commit history while making the canonical project unambiguous.
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `app.py` | Gradio UI and visible safety notice |
+| `query_classifier.py` | Deterministic scope/category routing |
+| `ingestion.py` | PDF loading with one-based page metadata |
+| `rag_engine.py` | Local retrieval prompt and page citations |
+| `search_engine.py` | Grounded web synthesis and unsupported-answer guard |
+| `evaluation.py` | Quality metrics and evaluation runner |
+| `tests/test_quality.py` | Hallucination, citation, category, and metric tests |
+
+## Author
+
+Muhammad Hashir Lodhi — [GitHub](https://github.com/HashirLodhi) · [LinkedIn](https://www.linkedin.com/in/hashir-lodhi/)

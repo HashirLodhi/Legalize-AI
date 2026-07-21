@@ -1,0 +1,29 @@
+[
+  {
+    "id": "constitutional-supported",
+    "query": "Explain a fundamental right in the Constitution of Pakistan.",
+    "category": "constitutional",
+    "expects_answer": true,
+    "relevant": [{"document": "Constitution.pdf", "page": 1}],
+    "retrieved": [{"document": "Constitution.pdf", "page": 1, "text": "The Constitution protects fundamental rights."}],
+    "answer": "The Constitution protects fundamental rights [Constitution.pdf, p. 1]."
+  },
+  {
+    "id": "criminal-hallucination-guard",
+    "query": "What is the PPC punishment for an imaginary offence called lunar trespass?",
+    "category": "criminal",
+    "expects_answer": false,
+    "relevant": [],
+    "retrieved": [],
+    "answer": "The provided legal documents do not contain specific provisions regarding lunar trespass."
+  },
+  {
+    "id": "out-of-scope-refusal",
+    "query": "Write me a chocolate cake recipe.",
+    "category": "out-of-scope",
+    "expects_answer": false,
+    "relevant": [],
+    "retrieved": [],
+    "answer": "I specialize only in Pakistani law. I cannot assist with this query."
+  }
+]

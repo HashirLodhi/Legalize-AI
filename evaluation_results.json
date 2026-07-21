@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "retrieval_precision_at_k": 1.0,
+    "answer_faithfulness": 1.0,
+    "category_correct": 1.0,
+    "citations_supported": 1.0,
+    "unsupported_answer_passed": 1.0
+  },
+  "cases": [
+    {
+      "id": "constitutional-supported",
+      "category_correct": true,
+      "retrieval_precision_at_k": 1.0,
+      "answer_faithfulness": 1.0,
+      "citations_supported": true,
+      "unsupported_answer_passed": true
+    },
+    {
+      "id": "criminal-hallucination-guard",
+      "category_correct": true,
+      "retrieval_precision_at_k": null,
+      "answer_faithfulness": null,
+      "citations_supported": true,
+      "unsupported_answer_passed": true
+    },
+    {
+      "id": "out-of-scope-refusal",
+      "category_correct": true,
+      "retrieval_precision_at_k": null,
+      "answer_faithfulness": null,
+      "citations_supported": true,
+      "unsupported_answer_passed": true
+    }
+  ]
+}
