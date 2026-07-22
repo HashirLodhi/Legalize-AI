@@ -1,104 +1,11 @@
 import os
 import sys
-import importlib.util
-import inspect
-import types
+import logging
 
 # Windows can cache Hugging Face models without symlink support; suppress the
 # repeated advisory because the fallback cache is valid for this application.
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
-
-# Gradio 4.x imports HfFolder, which was removed by huggingface_hub 1.x.
-# Supplying the legacy token helper keeps this app compatible without
-# downgrading the user's shared Python environment.
-import huggingface_hub
-
-if not hasattr(huggingface_hub, "HfFolder"):
-    class HfFolder:
-        @staticmethod
-        def get_token():
-            return huggingface_hub.get_token()
-
-        @staticmethod
-        def save_token(token):
-            return huggingface_hub.login(token=token, add_to_git_credential=False)
-
-        @staticmethod
-        def delete_token():
-            return huggingface_hub.logout()
-
-    huggingface_hub.HfFolder = HfFolder
-
-# The assistant is text-only. Some shared Python environments contain a
-# torchaudio build that does not match PyTorch; Transformers then imports the
-# broken optional backend while loading sentence-transformers. Hide only that
-# optional package from this process.
-_original_find_spec = importlib.util.find_spec
-
-
-def _text_only_find_spec(name, *args, **kwargs):
-    if name in {"torchaudio", "torchcodec"} or name.startswith(("torchaudio.", "torchcodec.")):
-        return None
-    return _original_find_spec(name, *args, **kwargs)
-
-
-importlib.util.find_spec = _text_only_find_spec
-
-# sentence-transformers 5.x imports TorchCodec modality types eagerly. Provide
-# inert placeholders because LegalizeAI embeds text only and never decodes
-# audio or video.
-_torchcodec = types.ModuleType("torchcodec")
-_torchcodec_decoders = types.ModuleType("torchcodec.decoders")
-
-
-class _UnsupportedMediaDecoder:
-    def __init__(self, *args, **kwargs):
-        raise RuntimeError("Media decoding is disabled in this text-only application.")
-
-
-_torchcodec_decoders.AudioDecoder = _UnsupportedMediaDecoder
-_torchcodec_decoders.VideoDecoder = _UnsupportedMediaDecoder
-_torchcodec.decoders = _torchcodec_decoders
-sys.modules.setdefault("torchcodec", _torchcodec)
-sys.modules.setdefault("torchcodec.decoders", _torchcodec_decoders)
-
-# Gradio 4.24 uses Starlette's former TemplateResponse(name, context) calling
-# convention. Starlette 1.x changed it to TemplateResponse(request, name,
-# context). Adapt only legacy calls so the installed packages can coexist.
-from starlette.templating import Jinja2Templates
-
-_template_response_parameters = tuple(inspect.signature(Jinja2Templates.TemplateResponse).parameters)
-if _template_response_parameters[1:3] == ("request", "name"):
-    _starlette_template_response = Jinja2Templates.TemplateResponse
-
-    def _compatible_template_response(self, *args, **kwargs):
-        if args and isinstance(args[0], str):
-            name = args[0]
-            context = args[1] if len(args) > 1 else kwargs.pop("context", {})
-            request = context.get("request")
-            return _starlette_template_response(
-                self, request, name, context, *args[2:], **kwargs
-            )
-        return _starlette_template_response(self, *args, **kwargs)
-
-    Jinja2Templates.TemplateResponse = _compatible_template_response
-
-# Pydantic emits boolean JSON Schemas for unrestricted/forbidden additional
-# properties. Older gradio-client releases assume every schema node is a dict.
-from gradio_client import utils as gradio_client_utils
-
-_gradio_schema_to_type = gradio_client_utils._json_schema_to_python_type
-
-
-def _compatible_schema_to_type(schema, defs):
-    if schema is True:
-        return "Any"
-    if schema is False:
-        return "Never"
-    return _gradio_schema_to_type(schema, defs)
-
-
-gradio_client_utils._json_schema_to_python_type = _compatible_schema_to_type
+os.environ.setdefault("HF_HOME", os.path.join(os.path.dirname(os.path.abspath(__file__)), ".hf_cache"))
 
 import gradio as gr
 import config
@@ -109,6 +16,8 @@ import logic
 
 # Global variable to store the chain
 rag_chain = None
+logger = logging.getLogger(__name__)
+USER_ERROR = "Something went wrong while processing your question. Please try again later."
 
 def initialize_system_once():
     """
@@ -152,9 +61,13 @@ def initialize_system_once():
     print("System initialization complete!")
     return rag_chain
 
-def chat_response(message, history):
+def chat_response(message, history=None):
     """
-    Gradio chat function.
+    Answer one independent question.
+
+    ``history`` is accepted for Gradio compatibility but is intentionally not
+    supplied to retrieval or generation. This prevents earlier user content
+    from silently changing the legal sources used for the current answer.
     """
     try:
         chain = initialize_system_once()
@@ -163,8 +76,9 @@ def chat_response(message, history):
             
         response = logic.generate_hybrid_response(message, chain)
         return response
-    except Exception as e:
-        return f"An error occurred: {str(e)}"
+    except Exception:
+        logger.exception("Unhandled error while answering a user question")
+        return USER_ERROR
 
 # Custom CSS for a professional look
 custom_css = """
@@ -238,10 +152,7 @@ def create_ui(theme=None):
             history = []
 
         # Get response
-        try:
-            response = chat_response(message, history)
-        except Exception as e:
-            response = f"Error: {str(e)}"
+        response = chat_response(message, history)
 
         # Gradio 4.x uses (user, assistant) chat pairs.
         history.append((message, response))
@@ -264,6 +175,8 @@ def create_ui(theme=None):
             Consulting the Constitution of Pakistan, Pakistan Penal Code, and Exa web sources.
 
             > **Disclaimer:** LegalizeAI provides general legal information, not legal advice. For advice about your circumstances, consult a qualified lawyer in Pakistan.
+
+            **Session behavior:** Each message is answered as an independent question. Earlier messages are displayed for convenience but are not used as context.
             """
         )
         

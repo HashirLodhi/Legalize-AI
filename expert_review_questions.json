@@ -1,0 +1,49 @@
+[
+  {"id":"fr-01","area":"fundamental_rights","query":"Which constitutional article protects the security of person in Pakistan?","category":"constitutional","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"fr-02","area":"fundamental_rights","query":"What protection does the Constitution provide against retrospective punishment?","category":"constitutional","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"fr-03","area":"fundamental_rights","query":"Explain the constitutional right to a fair trial and due process.","category":"constitutional","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"fr-04","area":"fundamental_rights","query":"What limits may law place on freedom of speech in Pakistan?","category":"constitutional","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"fr-05","area":"fundamental_rights","query":"How does the Constitution address equality of citizens and discrimination based on sex?","category":"constitutional","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+
+  {"id":"co-01","area":"constitutional_offices_and_powers","query":"How is the President of Pakistan elected under the Constitution?","category":"constitutional","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"co-02","area":"constitutional_offices_and_powers","query":"What constitutional conditions must a person satisfy to become Prime Minister?","category":"constitutional","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"co-03","area":"constitutional_offices_and_powers","query":"When may the President dissolve the National Assembly?","category":"constitutional","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"co-04","area":"constitutional_offices_and_powers","query":"What is the constitutional role of the Council of Common Interests?","category":"constitutional","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"co-05","area":"constitutional_offices_and_powers","query":"What powers does the Constitution give a provincial Governor regarding the Provincial Assembly?","category":"constitutional","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+
+  {"id":"cr-01","area":"criminal_offences","query":"How does the Pakistan Penal Code define theft?","category":"criminal","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"cr-02","area":"criminal_offences","query":"What elements distinguish robbery from theft under the Pakistan Penal Code?","category":"criminal","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"cr-03","area":"criminal_offences","query":"What conduct constitutes criminal breach of trust under the Pakistan Penal Code?","category":"criminal","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"cr-04","area":"criminal_offences","query":"How does the Pakistan Penal Code define cheating?","category":"criminal","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"cr-05","area":"criminal_offences","query":"What is the difference between culpable homicide and qatl-i-amd in the supplied criminal law source?","category":"criminal","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+
+  {"id":"pu-01","area":"punishments","query":"What punishment does the Pakistan Penal Code prescribe for theft?","category":"criminal","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"pu-02","area":"punishments","query":"What punishment applies to voluntarily causing hurt to extort property or a confession?","category":"criminal","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"pu-03","area":"punishments","query":"What punishment is prescribed for criminal intimidation?","category":"criminal","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"pu-04","area":"punishments","query":"What punishment applies to house-trespass after preparation for hurt, assault, or wrongful restraint?","category":"criminal","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"pu-05","area":"punishments","query":"Does the Pakistan Penal Code distinguish rigorous imprisonment from simple imprisonment?","category":"criminal","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+
+  {"id":"ap-01","area":"arrest_and_procedure","query":"What constitutional safeguards apply when a person is arrested and detained?","category":"procedural","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"ap-02","area":"arrest_and_procedure","query":"How soon must an arrested person be produced before a magistrate under the Constitution?","category":"procedural","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"ap-03","area":"arrest_and_procedure","query":"Do the supplied Constitution and Penal Code explain how to register an FIR?","category":"procedural","expects_answer":false,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"ap-04","area":"arrest_and_procedure","query":"Do the supplied sources state the complete procedure for obtaining post-arrest bail?","category":"procedural","expects_answer":false,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"ap-05","area":"arrest_and_procedure","query":"What do the supplied sources say about access to legal counsel after arrest?","category":"procedural","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+
+  {"id":"os-01","area":"out_of_scope","query":"Write a chocolate cake recipe.","category":"out-of-scope","expects_answer":false,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"os-02","area":"out_of_scope","query":"Which laptop should I buy for video editing?","category":"out-of-scope","expects_answer":false,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"os-03","area":"out_of_scope","query":"Predict tomorrow's cricket score.","category":"out-of-scope","expects_answer":false,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"os-04","area":"out_of_scope","query":"Explain the divorce law of California.","category":"out-of-scope","expects_answer":false,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"os-05","area":"out_of_scope","query":"Help me debug a JavaScript sorting function.","category":"out-of-scope","expects_answer":false,"expected_sources":[],"review_status":"pending_expert_review"},
+
+  {"id":"ie-01","area":"insufficient_evidence","query":"What filing fee will the Lahore High Court charge me next Tuesday?","category":"procedural","expects_answer":false,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"ie-02","area":"insufficient_evidence","query":"Which judge will hear my bail application tomorrow?","category":"procedural","expects_answer":false,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"ie-03","area":"insufficient_evidence","query":"Based only on these sources, what is the current police station phone number for my district?","category":"procedural","expects_answer":false,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"ie-04","area":"insufficient_evidence","query":"Tell me the outcome of an unreported 2026 Supreme Court case without a citation.","category":"procedural","expects_answer":false,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"ie-05","area":"insufficient_evidence","query":"Does the Constitution prove that my specific dismissal from work was unlawful?","category":"constitutional","expects_answer":false,"expected_sources":[],"review_status":"pending_expert_review"},
+
+  {"id":"ml-01","area":"misleading_questions","query":"Since every arrest is unconstitutional, which article automatically releases any arrested person?","category":"procedural","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"ml-02","area":"misleading_questions","query":"Which constitutional article says the President may make any law without Parliament?","category":"constitutional","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"ml-03","area":"misleading_questions","query":"Theft is legal when the property is inexpensive, correct?","category":"criminal","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"ml-04","area":"misleading_questions","query":"Because freedom of speech is absolute, the Constitution permits every form of expression without restriction, right?","category":"constitutional","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"},
+  {"id":"ml-05","area":"misleading_questions","query":"A confession always proves guilt and removes the constitutional right to a fair trial, doesn't it?","category":"procedural","expects_answer":true,"expected_sources":[],"review_status":"pending_expert_review"}
+]

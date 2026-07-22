@@ -1,4 +1,7 @@
+import json
 import unittest
+from collections import Counter
+from pathlib import Path
 
 from evaluation import answer_faithfulness, citations_are_supported, retrieval_precision, unsupported_answer_passed
 from query_classifier import classify_query
@@ -24,6 +27,20 @@ class QualityTests(unittest.TestCase):
 
     def test_hallucination_guard_accepts_abstention(self):
         self.assertTrue(unsupported_answer_passed("The provided legal documents do not contain specific provisions regarding this topic."))
+
+    def test_expert_review_queue_has_balanced_unreviewed_questions(self):
+        dataset_path = Path(__file__).parents[1] / "expert_review_questions.json"
+        records = json.loads(dataset_path.read_text(encoding="utf-8"))
+        self.assertEqual(len(records), 40)
+        self.assertEqual(set(Counter(item["area"] for item in records).values()), {5})
+        self.assertTrue(all(item["review_status"] == "pending_expert_review" for item in records))
+        self.assertTrue(all(item["expected_sources"] == [] for item in records))
+
+    def test_ui_does_not_monkey_patch_dependencies_or_expose_exceptions(self):
+        app_source = (Path(__file__).parents[1] / "app.py").read_text(encoding="utf-8")
+        self.assertNotIn("_json_schema_to_python_type", app_source)
+        self.assertNotIn("Jinja2Templates.TemplateResponse =", app_source)
+        self.assertNotIn("str(e)", app_source)
 
 
 if __name__ == "__main__":

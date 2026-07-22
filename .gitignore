@@ -1,5 +1,8 @@
 .env
 .env.local
+.hf_cache/
+server.stdout.log
+server.stderr.log
 .venv/
 .vscode/
 __pycache__/
